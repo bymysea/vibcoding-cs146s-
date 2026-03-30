@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>CS146S - 斯坦福现代软件开发</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #14141a;
+            --bg-card: #1c1c24;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-tertiary: #71717a;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --border: rgba(255,255,255,0.06);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(10,10,15,0.95) 100%);
+            backdrop-filter: blur(20px);
+            padding: 16px 20px;
+            padding-top: calc(16px + env(safe-area-inset-top));
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .course-title {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .course-subtitle {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+        
+        .progress-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-light);
+        }
+        
+        /* Progress Bar */
+        .progress-section {
+            padding: 0 20px 16px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-card);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+        
+        .progress-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        
+        /* Week Cards */
+        .weeks-container {
+            padding: 0 16px 100px;
+        }
+        
+        .week-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+        
+        .week-card:active {
+            transform: scale(0.98);
+        }
+        
+        .week-card.completed {
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+        
+        .week-card.current {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        
+        .week-header {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .week-number {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        
+        .week-card.completed .week-number {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--success);
+        }
+        
+        .week-card.current .week-number {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .week-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .week-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .week-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .week-status {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+        
+        .week-status.completed {
+            background: rgba(34, 197, 94, 0.15);
+        }
+        
+        .week-status.pending {
+            background: var(--bg-secondary);
+            color: var(--text-tertiary);
+        }
+        
+        /* Week Content */
+        .week-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .week-content.expanded {
+            max-height: 800px;
+        }
+        
+        .week-details {
+            padding: 0 16px 16px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .detail-section {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .detail-section:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .detail-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        .detail-list {
+            list-style: none;
+        }
+        
+        .detail-list li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .detail-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        
+        /* Quick Nav */
+        .quick-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(20, 20, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-btn:active {
+            background: var(--bg-card);
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+        }
+        
+        .nav-label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 200;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        /* Continue Banner */
+        .continue-banner {
+            position: fixed;
+            top: 80px;
+            left: 16px;
+            right: 16px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            padding: 16px 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 90;
+            transform: translateY(-150%);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+        
+        .continue-banner.show {
+            transform: translateY(0);
+        }
+        
+        .continue-text {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .continue-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div>
+                <h1 class="course-title">CS146S</h1>
+                <p class="course-subtitle">斯坦福 · 现代软件开发</p>
+            </div>
+            <div class="progress-badge"><span id="completed-count">0</span>/10 周</div>
+        </div>
+    </header>
+    
+    <!-- Progress Section -->
+    <div class="progress-section">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <p class="progress-text">学习进度: <span id="progress-percent">0%</span></p>
+    </div>
+    
+    <!-- Continue Banner -->
+    <div class="continue-banner" id="continue-banner">
+        <span class="continue-text">继续学习: 第<span id="continue-week">1</span>周</span>
+        <button class="continue-btn" onclick="continueLearning()">继续 →</button>
+    </div>
+    
+    <!-- Weeks Container -->
+    <div class="weeks-container" id="weeks-container"></div>
+    
+    <!-- Quick Nav -->
+    <nav class="quick-nav">
+        <div class="nav-btn" onclick="scrollToCurrent()">
+            <span class="nav-icon">📍</span>
+            <span class="nav-label">当前</span>
+        </div>
+        <div class="nav-btn" onclick="scrollToTop()">
+            <span class="nav-icon">⬆️</span>
+            <span class="nav-label">顶部</span>
+        </div>
+        <div class="nav-btn" onclick="resetProgress()">
+            <span class="nav-icon">🔄</span>
+            <span class="nav-label">重置</span>
+        </div>
+    </nav>
+    
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        // 课程数据 - 斯坦福 CS146S
+        const courseData = [
+            {
+                week: 1,
+                title: "LLM 与 AI 编程基础",
+                subtitle: "LLMs and AI Coding Foundations",
+                topics: ["什么是大型语言模型(LLM)", "LLM 工作原理与局限性", "提示工程(Prompt Engineering)基础", "构建可复现的提示实验"],
+                keyPoints: "提示工程不是玄学，而是科学方法论。需要实验思维：提出假设、设计提示、观察结果、迭代优化。",
+                assignment: "构建 LLM 提示实验平台",
+                guest: null
+            },
+            {
+                week: 2,
+                title: "编程智能体架构",
+                subtitle: "Anatomy of a Coding Agent", 
+                topics: ["智能体核心组件：感知、规划、执行、反馈", "工具使用与函数调用", "MCP (Model Context Protocol) 协议", "构建 MCP 服务器"],
+                keyPoints: "MCP 正在成为 AI 编程的'USB接口'——连接工具的标准协议。理解 MCP 不是可选项，而是必需。",
+                assignment: "从零构建一个 MCP 服务器",
+                guest: null
+            },
+            {
+                week: 3,
+                title: "上下文工程",
+                subtitle: "Context Engineering",
+                topics: ["上下文窗口管理策略", "代码库理解技术", "CLAUDE.md 与项目记忆", "长上下文 vs 短上下文权衡"],
+                keyPoints: "好的上下文管理 = 好的代码。StockApp 团队通过优化上下文管理实现了 2.5 倍效率提升。",
+                assignment: "为你的项目编写 CLAUDE.md",
+                guest: "Silas Alberti - Cognition (Devin) 研究主管"
+            },
+            {
+                week: 4,
+                title: "智能体协作模式",
+                subtitle: "Coding Agent Patterns",
+                topics: ["人机协作的自主级别", "Claude Code 内部工作原理", "人类介入的最佳时机", "Agent Manager 工作流"],
+                keyPoints: "关键不是智能体多强大，而是你管理它的能力。从'写代码的人'变成'指挥智能体写代码的人'。",
+                assignment: "用 Claude Code 完成完整项目",
+                guest: "Boris Cherney - Claude Code 创造者 (Anthropic)"
+            },
+            {
+                week: 5,
+                title: "现代终端与命令行",
+                subtitle: "The Modern Terminal",
+                topics: ["AI 增强的命令行界面", "终端自动化与脚本", "Warp 等 AI 终端工具", "终端工作流优化"],
+                keyPoints: "终端不是'高级玩家玩具'，而是 AI 开发工作流的关键组件。Claude Code 本身就运行在终端中。",
+                assignment: "使用 Warp 完成智能体开发任务",
+                guest: "Zach Lloyd - Warp CEO"
+            },
+            {
+                week: 6,
+                title: "AI 代码安全",
+                subtitle: "Security",
+                topics: ["AI 生成代码的安全风险", "漏洞检测与预防", "Semgrep 等安全工具", "供应链安全"],
+                keyPoints: "AI 代码审查不能简单复制人工审查方法。AI 生成的代码表面正确，但在边界情况、安全处理、性能优化上有系统性盲点。",
+                assignment: "安全审计练习",
+                guest: "Isaac Evans - Semgrep CEO"
+            },
+            {
+                week: 7,
+                title: "代码审查与软件维护",
+                subtitle: "Code Review and Software Support",
+                topics: ["AI 代码审查方法", "调试与诊断技术", "智能文档生成", "可维护性最佳实践"],
+                keyPoints: "代码审查不是找茬，而是知识传递和质量保证。AI 辅助审查需要新的思维模式。",
+                assignment: "审查 AI 生成代码并找出问题",
+                guest: "Tomas Reimers - Graphite CPO"
+            },
+            {
+                week: 8,
+                title: "自动化应用构建",
+                subtitle: "Automated App Building",
+                topics: ["AI 驱动的全栈开发", "快速原型设计与迭代", "Vercel v0 等 UI 生成工具", "从原型到生产"],
+                keyPoints: "快速原型只是起点。真正重要的是将原型带入工程标准：测试、安全、代码审查。Demo 和生产之间有鸿沟。",
+                assignment: "跨技术栈构建 Web 应用",
+                guest: "Gaspar Garcia - Vercel AI 研究主管"
+            },
+            {
+                week: 9,
+                title: "智能运维与部署",
+                subtitle: "Intelligent Operations",
+                topics: ["AI 辅助 DevOps", "自动化测试与 CI/CD", "监控与可观测性", "故障诊断自动化"],
+                keyPoints: "运维正在从'救火'变成'预防'。AI 可以提前发现潜在问题，自动修复常见故障。",
+                assignment: "构建自动化部署流水线",
+                guest: "Mayank Agarwal & Milind Ganjoo - Resolve AI"
+            },
+            {
+                week: 10,
+                title: "软件开发的未来",
+                subtitle: "Future of Software Development",
+                topics: ["Vibe Coding 到 Agentic Engineering 的演进", "开发者角色的转变", "行业趋势与预测", "如何为未来做准备"],
+                keyPoints: "Vibe Coding 只是起点，Agentic Engineering 是终点。以前是让 AI 帮你写代码，未来是编排一群 AI 智能体完成整个软件工程流程。",
+                assignment: "期末项目展示",
+                guest: "Martin Casado - a16z 合伙人"
+            }
+        ];
+        
+        // 学习进度存储
+        let progress = JSON.parse(localStorage.getItem('cs146s_progress')) || {
+            completed: [],
+            current: 1,
+            lastVisited: null
+        };
+        
+        // 初始化
+        function init() {
+            renderWeeks();
+            updateProgress();
+            showContinueBanner();
+        }
+        
+        // 渲染周列表
+        function renderWeeks() {
+            const container = document.getElementById('weeks-container');
+            container.innerHTML = courseData.map(week => {
+                const isCompleted = progress.completed.includes(week.week);
+                const isCurrent = progress.current === week.week;
+                const expanded = isCurrent ? 'expanded' : '';
+                
+                return `
+                    <div class="week-card ${isCompleted ? 'completed' : ''} ${isCurrent ? 'current' : ''}" id="week-${week.week}">
+                        <div class="week-header" onclick="toggleWeek(${week.week})">
+                            <div class="week-number">${week.week}</div>
+                            <div class="week-info">
+                                <div class="week-title">${week.title}</div>
+                                <div class="week-subtitle">${week.subtitle}</div>
+                            </div>
+                            <div class="week-status ${isCompleted ? 'completed' : 'pending'}">
+                                ${isCompleted ? '✓' : '○'}
+                            </div>
+                        </div>
+                        <div class="week-content ${expanded}" id="content-${week.week}">
+                            <div class="week-details">
+                                <div class="detail-section">
+                                    <div class="detail-label">核心主题</div>
+                                    <ul class="detail-list">
+                                        ${week.topics.map(t => `<li>${t}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <div class="detail-label">关键洞察</div>
+                                    <p class="detail-text">${week.keyPoints}</p>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <div class="detail-label">实践作业</div>
+                                    <p class="detail-text">${week.assignment}</p>
+                                </div>
+                                
+                                ${week.guest ? `
+                                <div class="detail-section">
+                                    <div class="detail-label">特邀嘉宾</div>
+                                    <p class="detail-text">${week.guest}</p>
+                                </div>
+                                ` : ''}
+                                
+                                <div class="action-buttons">
+                                    <button class="btn btn-primary" onclick="markComplete(${week.week})">
+                                        ${isCompleted ? '标记未完成' : '标记完成'}
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="setCurrent(${week.week})">
+                                        设为当前
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // 展开/收起周内容
+        function toggleWeek(weekNum) {
+            const content = document.getElementById(`content-${weekNum}`);
+            content.classList.toggle('expanded');
+            progress.lastVisited = weekNum;
+            saveProgress();
+        }
+        
+        // 标记完成状态
+        function markComplete(weekNum) {
+            if (progress.completed.includes(weekNum)) {
+                progress.completed = progress.completed.filter(w => w !== weekNum);
+                showToast(`第 ${weekNum} 周已标记为未完成`);
+            } else {
+                progress.completed.push(weekNum);
+                // 自动进入下一周
+                if (weekNum < 10) {
+                    progress.current = weekNum + 1;
+                }
+                showToast(`✓ 第 ${weekNum} 周已完成！继续加油！`);
+            }
+            saveProgress();
+            renderWeeks();
+            updateProgress();
+            showContinueBanner();
+        }
+        
+        // 设为当前周
+        function setCurrent(weekNum) {
+            progress.current = weekNum;
+            saveProgress();
+            renderWeeks();
+            showToast(`已切换到第 ${weekNum} 周`);
+            
+            // 滚动到当前周
+            document.getElementById(`week-${weekNum}`).scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+        
+        // 更新进度显示
+        function updateProgress() {
+            const completed = progress.completed.length;
+            const percent = (completed / 10) * 100;
+            
+            document.getElementById('completed-count').textContent = completed;
+            document.getElementById('progress-fill').style.width = `${percent}%`;
+            document.getElementById('progress-percent').textContent = `${Math.round(percent)}%`;
+        }
+        
+        // 显示继续学习横幅
+        function showContinueBanner() {
+            const banner = document.getElementById('continue-banner');
+            const continueWeek = document.getElementById('continue-week');
+            
+            // 找到第一个未完成的周
+            let nextWeek = 1;
+            for (let i = 1; i <= 10; i++) {
+                if (!progress.completed.includes(i)) {
+                    nextWeek = i;
+                    break;
+                }
+            }
+            
+            if (progress.completed.length < 10) {
+                continueWeek.textContent = nextWeek;
+                banner.classList.add('show');
+            } else {
+                banner.classList.remove('show');
+            }
+        }
+        
+        // 继续学习
+        function continueLearning() {
+            const banner = document.getElementById('continue-banner');
+            const weekNum = parseInt(document.getElementById('continue-week').textContent);
+            
+            banner.classList.remove('show');
+            setCurrent(weekNum);
+            
+            // 展开内容
+            setTimeout(() => {
+                const content = document.getElementById(`content-${weekNum}`);
+                content.classList.add('expanded');
+            }, 300);
+        }
+        
+        // 保存进度
+        function saveProgress() {
+            localStorage.setItem('cs146s_progress', JSON.stringify(progress));
+        }
+        
+        // 重置进度
+        function resetProgress() {
+            if (confirm('确定要重置所有学习进度吗？')) {
+                progress = {
+                    completed: [],
+                    current: 1,
+                    lastVisited: null
+                };
+                saveProgress();
+                renderWeeks();
+                updateProgress();
+                showContinueBanner();
+                showToast('进度已重置');
+            }
+        }
+        
+        // 滚动到当前周
+        function scrollToCurrent() {
+            const element = document.getElementById(`week-${progress.current}`);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                // 高亮闪烁效果
+                element.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    element.style.transform = '';
+                }, 200);
+            }
+        }
+        
+        // 滚动到顶部
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // 显示提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+        
+        // 页面加载时初始化
+        init();
+    </script>
+</body>
+</html>
