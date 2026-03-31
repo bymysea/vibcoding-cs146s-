@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>CS146S 完整课程 | 斯坦福AI编程课</title>
+    <title>CS146S 斯坦福完整课件 | 8周详细内容</title>
     <style>
         :root {
             --bg-primary: #0a0a0f;
@@ -21,12 +21,7 @@
             --border: rgba(255,255,255,0.06);
         }
         
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
@@ -37,7 +32,6 @@
             padding-bottom: calc(80px + env(safe-area-inset-bottom));
         }
         
-        /* Header */
         .header {
             background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(10,10,15,0.98) 100%);
             padding: 20px;
@@ -62,7 +56,6 @@
             color: var(--text-secondary);
         }
         
-        /* Progress */
         .progress-bar-container {
             padding: 16px 20px;
             background: var(--bg-secondary);
@@ -89,10 +82,7 @@
             text-align: center;
         }
         
-        /* Week Cards */
-        .weeks-container {
-            padding: 16px;
-        }
+        .weeks-container { padding: 16px; }
         
         .week-card {
             background: var(--bg-card);
@@ -102,14 +92,8 @@
             overflow: hidden;
         }
         
-        .week-card.completed {
-            border-color: rgba(34, 197, 94, 0.3);
-        }
-        
-        .week-card.current {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 1px var(--accent);
-        }
+        .week-card.completed { border-color: rgba(34, 197, 94, 0.3); }
+        .week-card.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
         
         .week-header {
             display: flex;
@@ -182,16 +166,13 @@
             color: var(--text-tertiary);
         }
         
-        /* Week Content */
         .week-content {
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.4s ease;
         }
         
-        .week-content.expanded {
-            max-height: 3000px;
-        }
+        .week-content.expanded { max-height: 5000px; }
         
         .week-details {
             padding: 0 16px 16px;
@@ -203,9 +184,7 @@
             border-bottom: 1px solid var(--border);
         }
         
-        .section:last-child {
-            border-bottom: none;
-        }
+        .section:last-child { border-bottom: none; }
         
         .section-title {
             font-size: 12px;
@@ -225,35 +204,25 @@
             line-height: 1.8;
         }
         
-        .section-content p {
-            margin-bottom: 12px;
-        }
+        .section-content p { margin-bottom: 12px; }
+        .section-content p:last-child { margin-bottom: 0; }
         
-        .section-content p:last-child {
-            margin-bottom: 0;
-        }
-        
-        /* Lists */
-        .content-list {
-            list-style: none;
-        }
+        .content-list { list-style: none; }
         
         .content-list li {
-            padding: 10px 0;
+            padding: 12px 0;
             padding-left: 24px;
             position: relative;
             border-bottom: 1px solid var(--border);
         }
         
-        .content-list li:last-child {
-            border-bottom: none;
-        }
+        .content-list li:last-child { border-bottom: none; }
         
         .content-list li::before {
             content: '';
             position: absolute;
             left: 0;
-            top: 16px;
+            top: 18px;
             width: 8px;
             height: 8px;
             border-radius: 50%;
@@ -261,72 +230,29 @@
         }
         
         .item-title {
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text-primary);
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
         
         .item-desc {
             font-size: 13px;
             color: var(--text-tertiary);
+            line-height: 1.6;
         }
         
-        /* Links */
-        .link-item {
-            display: flex;
-            align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-            text-decoration: none;
-            color: inherit;
-        }
-        
-        .link-item:last-child {
-            border-bottom: none;
-        }
-        
-        .link-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+        .code-block {
             background: var(--bg-secondary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 12px;
-            font-size: 16px;
-            flex-shrink: 0;
-        }
-        
-        .link-content {
-            flex: 1;
-            min-width: 0;
-        }
-        
-        .link-title {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-primary);
-            margin-bottom: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
-        .link-url {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: 'SF Mono', Monaco, monospace;
             font-size: 12px;
-            color: var(--text-tertiary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            margin: 12px 0;
         }
         
-        .link-arrow {
-            color: var(--text-tertiary);
-            margin-left: 8px;
-        }
-        
-        /* Action Buttons */
         .action-bar {
             display: flex;
             gap: 10px;
@@ -349,9 +275,7 @@
             color: white;
         }
         
-        .btn-primary:active {
-            transform: scale(0.97);
-        }
+        .btn-primary:active { transform: scale(0.97); }
         
         .btn-secondary {
             background: var(--bg-secondary);
@@ -359,7 +283,6 @@
             border: 1px solid var(--border);
         }
         
-        /* Bottom Nav */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -385,20 +308,11 @@
             transition: all 0.2s ease;
         }
         
-        .nav-btn:active {
-            background: var(--bg-card);
-        }
+        .nav-btn:active { background: var(--bg-card); }
         
-        .nav-icon {
-            font-size: 20px;
-        }
+        .nav-icon { font-size: 20px; }
+        .nav-label { font-size: 11px; color: var(--text-tertiary); }
         
-        .nav-label {
-            font-size: 11px;
-            color: var(--text-tertiary);
-        }
-        
-        /* Guest Badge */
         .guest-badge {
             display: inline-flex;
             align-items: center;
@@ -412,8 +326,7 @@
             margin-top: 12px;
         }
         
-        /* Tips Box */
-        .tips-box {
+        .tip-box {
             background: rgba(99, 102, 241, 0.1);
             border: 1px solid rgba(99, 102, 241, 0.2);
             border-radius: 12px;
@@ -421,7 +334,7 @@
             margin-top: 12px;
         }
         
-        .tips-title {
+        .tip-title {
             font-size: 13px;
             font-weight: 600;
             color: var(--accent-light);
@@ -431,13 +344,21 @@
             gap: 6px;
         }
         
-        .tips-content {
-            font-size: 13px;
-            color: var(--text-secondary);
-            line-height: 1.7;
+        .grading-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
         }
         
-        /* Toast */
+        .grading-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+        
         .toast {
             position: fixed;
             bottom: 100px;
@@ -453,7 +374,6 @@
             opacity: 0;
             transition: all 0.3s ease;
             z-index: 200;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
         }
         
         .toast.show {
@@ -464,8 +384,8 @@
 </head>
 <body>
     <header class="header">
-        <h1 class="header-title">CS146S 完整课程</h1>
-        <p class="header-subtitle">斯坦福 · 现代软件开发者 · 10周实战</p>
+        <h1 class="header-title">CS146S 完整课件</h1>
+        <p class="header-subtitle">斯坦福官方作业 · 原汁原味翻译</p>
     </header>
     
     <div class="progress-bar-container">
@@ -493,184 +413,278 @@
     </nav>
     
     <div class="toast" id="toast"></div>
-    
+
     <script>
-        // 完整课程内容
+        // 斯坦福官方完整课件内容 - 原汁原味翻译
         const courseData = [
             {
                 week: 1,
-                title: "LLM 与 AI 编程基础",
-                subtitle: "从提示工程到科学方法论",
-                topics: ["什么是大型语言模型(LLM)", "LLM 为什么会犯错", "提示工程基础", "可量化的提示实验"],
-                description: "第一周从根基讲起：LLM到底是什么？它为什么会犯错？怎么引导它稳定输出？这不是随便聊聊'写个好prompt'的泛泛之谈，而是把提示工程变成可量化、可复现的科学方法论。",
-                readings: [
-                    { title: "Deep Dive into LLMs", desc: "Andrej Karpathy 长达数小时的LLM深度解析", url: "https://www.youtube.com/watch?v=..." },
-                    { title: "Google Prompt Engineering Guide", desc: "Google官方的提示工程最佳实践", url: "https://cloud.google.com/..." },
-                    { title: "OpenAI Codex 内部使用报告", desc: "OpenAI如何 internally 使用 Codex", url: "https://openai.com/..." }
+                title: "LLM Prompting Playground",
+                subtitle: "提示工程技术实践",
+                topics: ["K-shot prompting", "Chain-of-thought", "Tool calling", "Self-consistency", "RAG", "Reflexion"],
+                description: "通过构建提示完成特定任务，练习多种核心LLM提示技术。你将使用Ollama在本地运行不同的最先进的LLM模型。",
+                installation: [
+                    "安装Ollama: brew install --cask ollama (macOS) 或 curl -fsSL https://ollama.com/install.sh | sh (Linux)",
+                    "拉取模型: ollama run mistral-nemo:12b 和 ollama run llama3.1:8b",
+                    "验证安装: ollama -v"
                 ],
-                assignment: {
-                    title: "LLM Prompting Playground",
-                    desc: "搭建一个提示工程实验平台，把提示工程从'玄学'变成可验证的实验。你需要设计不同 prompt，测试输出结果，记录数据，分析什么有效、什么无效。",
-                    steps: ["设计5-10个不同风格的prompt", "用同一批测试数据运行", "记录输出质量和一致性", "撰写实验报告总结规律"]
-                },
-                keyInsight: "大多数人只把提示工程当'技巧'，但CS146S把它当'科学方法论'来教。你需要有实验思维——提出假设、设计prompt、观察结果、迭代优化。",
+                techniques: [
+                    { name: "K-shot prompting", file: "k_shot_prompting.py", desc: "通过提供示例来指导模型输出格式" },
+                    { name: "Chain-of-thought", file: "chain_of_thought.py", desc: "让模型展示推理过程，提高复杂问题准确性" },
+                    { name: "Tool calling", file: "tool_calling.py", desc: "使模型能够调用外部工具和函数" },
+                    { name: "Self-consistency prompting", file: "self_consistency_prompting.py", desc: "多次采样选择最一致的答案" },
+                    { name: "RAG (检索增强生成)", file: "rag.py", desc: "结合外部知识库生成更准确回答" },
+                    { name: "Reflexion", file: "reflexion.py", desc: "让模型自我反思并改进输出" }
+                ],
+                deliverables: [
+                    "阅读每个文件中的任务描述",
+                    "设计和运行prompt（修改代码中标记为TODO的部分）",
+                    "迭代改进直到测试脚本通过",
+                    "保存每个技术的最终prompt和输出"
+                ],
+                grading: "6种提示技术各10分，共60分",
+                keyInsight: "提示工程不是玄学，而是可量化的实验科学。通过系统性实验找出最有效的提示模式。",
                 guest: null
             },
             {
                 week: 2,
-                title: "编程智能体架构",
-                subtitle: "MCP - AI编程的USB接口",
-                topics: ["智能体核心组件", "Tool Use 与 Function Calling", "MCP协议详解", "构建MCP服务器"],
-                description: "如果说第一周教你'怎么跟LLM对话'，第二周教你'怎么给LLM装上手脚'。Agent不是一个聪明的聊天机器人，而是一个带工具的自主系统。",
-                readings: [
-                    { title: "MCP 官方介绍", desc: "Model Context Protocol 核心概念", url: "https://modelcontextprotocol.io/" },
-                    { title: "MCP Server 示例", desc: "官方提供的各种MCP服务器实现", url: "https://github.com/modelcontextprotocol/servers" },
-                    { title: "APIs don't make good MCP tools", desc: "深度思考：什么适合做成MCP工具", url: "https://..." }
+                title: "Action Item Extractor",
+                subtitle: "AI IDE实战：Cursor初体验",
+                topics: ["Cursor设置与使用", "FastAPI+SQLite应用", "LLM-powered功能", "单元测试", "代码重构"],
+                description: "扩展一个将自由格式笔记转换为枚举行动项的FastAPI+SQLite应用。使用Cursor AI IDE完成所有开发任务。",
+                setup: [
+                    "兑换Cursor Pro教育版: cursor.com/students",
+                    "下载Cursor: cursor.com/download",
+                    "安装命令行工具: Command+Shift+P → Shell Command: Install 'cursor' command"
                 ],
-                assignment: {
-                    title: "Build a Custom MCP Server",
-                    desc: "自己动手从零搭建一个MCP服务器。不是看教程，而是真正理解MCP协议后自己实现。这个服务器需要支持工具发现、调用、和结果返回。",
-                    steps: ["理解MCP协议规范", "设计你的工具集", "实现Server-Sent Events", "测试与Claude的集成"]
-                },
-                keyInsight: "MCP正在成为AI编程的'USB接口'——标准化的工具连接协议。理解MCP不是可选项，而是必修项。",
+                exercises: [
+                    { title: "TODO 1: 搭建新功能", desc: "实现extract_action_items_llm()函数，使用Ollama通过大语言模型执行行动项提取" },
+                    { title: "TODO 2: 添加单元测试", desc: "为extract_action_items_llm()编写单元测试，覆盖多种输入（项目符号列表、关键词前缀行、空输入）" },
+                    { title: "TODO 3: 重构现有代码", desc: "重构后端代码，关注：良好定义的API契约/模式、数据库层清理、应用生命周期/配置、错误处理" },
+                    { title: "TODO 4: 使用Agentic模式自动化小任务", desc: "集成LLM提取为新端点，前端添加'Extract LLM'按钮；添加获取所有笔记的端点和'List Notes'按钮" },
+                    { title: "TODO 5: 从代码库生成README", desc: "使用Cursor分析代码库并生成结构良好的README.md" }
+                ],
+                deliverables: [
+                    "填写week2/writeup.md记录进度",
+                    "包含使用的prompt和Cursor做的所有更改",
+                    "代码中添加注释记录更改"
+                ],
+                grading: "5个部分各20分（代码10分+prompt 10分），共100分",
+                keyInsight: "Cursor不仅生成代码，更能帮你理解、测试、重构整个代码库。关键在于给出清晰的上下文和迭代指令。",
                 guest: null
             },
             {
                 week: 3,
-                title: "上下文工程",
-                subtitle: "Specs Are The New Source Code",
-                topics: ["长上下文为何失败", "Specs与PRD作为新源代码", "让AI理解复杂代码库", "CLAUDE.md最佳实践"],
-                description: "这周的关键词是Context Engineering。课上讨论了长上下文为什么会失败、Specs和PRD为什么是新的源代码、怎么让AI理解复杂的代码库。",
-                readings: [
-                    { title: "Specs Are The New Source Code", desc: "整门课最值得深思的一篇文章", url: "https://..." },
-                    { title: "Good Context Good Code", desc: "StockApp团队如何实现2.5倍效率提升", url: "https://..." },
-                    { title: "CLAUDE.md 使用指南", desc: "如何让AI记住项目上下文", url: "https://..." }
+                title: "Build a Custom MCP Server",
+                subtitle: "构建自定义MCP服务器",
+                topics: ["MCP协议核心概念", "Tools/Resources/Prompts", "API集成", "错误处理", "认证授权"],
+                description: "设计并实现一个包装真实外部API的Model Context Protocol (MCP)服务器。可以选择本地运行(STDIO)或远程运行(HTTP，有额外加分)。",
+                requirements: [
+                    "选择一个外部API并记录使用的端点（天气、GitHub issues、Notion页面、电影数据库、日历、任务管理器等）",
+                    "暴露至少两个MCP工具",
+                    "实现基本弹性：HTTP失败、超时、空结果的优雅错误处理；遵守API速率限制",
+                    "提供清晰的设置说明、环境变量和运行命令",
+                    "包含示例调用流程"
                 ],
-                assignment: {
-                    title: "Context Engineering Challenge",
-                    desc: "为你的项目编写完整的CLAUDE.md和Specs文档。目标是在不解释的情况下，让Claude能够理解和修改你的代码。",
-                    steps: ["分析你的代码库结构", "编写CLAUDE.md项目说明", "设计核心模块的Specs", "测试AI的理解程度"]
-                },
-                keyInsight: "好的上下文管理 = 好的代码。清晰的Specs和PRD正在取代代码注释，成为与AI协作的新接口。",
+                deployment: [
+                    "本地：STDIO服务器，可从你的机器运行并被Claude Desktop或Cursor等AI IDE发现",
+                    "远程：HTTP服务器，可通过网络访问，可被MCP感知客户端或Agent运行时调用（额外加分）"
+                ],
+                bonus: [
+                    "远程HTTP MCP服务器 (+5分)",
+                    "实现认证（API key或OAuth2 with audience validation）(+5分)"
+                ],
+                deliverables: [
+                    "源代码放在week3/目录（建议week3/server/，入口如main.py）",
+                    "week3/README.md包含：先决条件、环境设置和运行说明、MCP客户端配置方法、工具参考"
+                ],
+                grading: "功能性35分 + 可靠性20分 + 开发者体验20分 + 代码质量15分 + 额外加分10分 = 100分",
+                keyInsight: "MCP正在成为AI工具的'USB接口'——标准化的连接协议。掌握MCP意味着你的工具可以被任何AI客户端使用。",
                 guest: "Silas Alberti - Cognition (Devin) 研究主管"
             },
             {
                 week: 4,
-                title: "智能体协作模式",
-                subtitle: "成为 Agent Manager",
-                topics: ["Agent自治级别管理", "人机协作模式设计", "Claude Code使用方式", "Agent Manager工作流"],
-                description: "这周讲Agent的自治程度怎么管控、人机协作模式怎么设计。阅读材料包括Anthropic的Claude Code使用方式和最佳实践。",
-                readings: [
-                    { title: "How Anthropic Uses Claude Code", desc: "Anthropic内部如何使用Claude Code", url: "https://..." },
-                    { title: "Claude Code Best Practices", desc: "官方最佳实践指南", url: "https://..." },
-                    { title: "Devin Agents 101", desc: "不同复杂度任务的Agent管理策略", url: "https://..." }
+                title: "The Autonomous Coding Agent IRL",
+                subtitle: "Claude Code自动化实战",
+                topics: ["Claude Code最佳实践", "自定义Slash命令", "CLAUDE.md", "SubAgents", "多Agent协作"],
+                description: "在本仓库中使用Claude Code构建至少2个自动化，使用：自定义slash命令、CLAUDE.md文件、Claude SubAgents、MCP服务器集成。",
+                automationOptions: [
+                    {
+                        category: "A) Claude自定义Slash命令",
+                        examples: [
+                            "测试运行器：运行pytest并生成覆盖率报告",
+                            "文档同步：从/openapi.json更新docs/API.md",
+                            "重构工具：重命名模块、更新导入、运行lint/tests"
+                        ]
+                    },
+                    {
+                        category: "B) CLAUDE.md指导文件",
+                        examples: [
+                            "代码导航：如何运行应用、router位置、测试位置、数据库种子",
+                            "风格和安全护栏：工具预期、安全命令、避免命令、lint/test门槛",
+                            "工作流片段：添加端点时先写失败测试，然后实现，然后运行pre-commit"
+                        ]
+                    },
+                    {
+                        category: "C) SubAgents（角色专业化）",
+                        examples: [
+                            "TestAgent + CodeAgent：TestAgent写测试 → CodeAgent实现 → TestAgent验证",
+                            "DocsAgent + CodeAgent：CodeAgent添加API → DocsAgent更新文档",
+                            "DBAgent + RefactorAgent：DBAgent提议模式更改 → RefactorAgent更新模型"
+                        ]
+                    }
                 ],
-                assignment: {
-                    title: "Coding with Claude Code",
-                    desc: "直接上手用Claude Code写一个完整项目。训练你成为一个Agent Manager——不是写代码的人，而是指挥Agent写代码的人。",
-                    steps: ["选择一个小型项目", "用自然语言描述需求", "让Claude Code实现", "Review和迭代优化"]
+                starterApp: {
+                    desc: "开发者指挥中心 - FastAPI后端 + SQLite + 静态前端",
+                    structure: ["backend/ - FastAPI应用", "frontend/ - FastAPI提供的静态UI", "data/ - SQLite数据库+种子", "docs/ - Agent驱动工作流的TASKS"]
                 },
-                keyInsight: "关键不是智能体多强大，而是你管理它的能力。从'写代码的人'变成'AI Agent的管理者'。",
+                deliverables: [
+                    "2个以上自动化（.claude/commands/*.md、CLAUDE.md、SubAgent配置）",
+                    "week4/writeup.md包含：设计灵感、每个自动化的设计、如何运行、Before vs After、如何用自动化增强入门应用"
+                ],
+                grading: "根据writeup.md和代码实现综合评分",
+                keyInsight: "从'写代码的人'变成'AI Agent的管理者'。关键是设计清晰的Agent工作流和上下文。",
                 guest: "Boris Cherney - Claude Code 创造者 (Anthropic)"
             },
             {
                 week: 5,
-                title: "现代终端与命令行",
-                subtitle: "AI增强的终端工作流",
-                topics: ["AI终端的产品化", "Warp深度使用", "终端自动化脚本", "命令行工作流优化"],
-                description: "AI IDE解决的是写代码的问题，AI终端解决的是把代码跑起来、把系统管起来的问题。这周介绍Warp这类AI终端怎么把命令行操作产品化。",
-                readings: [
-                    { title: "Warp University", desc: "Warp官方系统学习资源", url: "https://www.warp.dev/..." },
-                    { title: "Warp vs Claude Code", desc: "两者的定位和协作关系", url: "https://..." },
-                    { title: "Dogfooding at Warp", desc: "Warp团队如何用Warp开发Warp", url: "https://..." }
-                ],
-                assignment: {
-                    title: "Agentic Development with Warp",
-                    desc: "使用Warp完成一个完整的开发任务。从项目初始化、依赖安装、代码编写到部署，全程使用AI终端。",
-                    steps: ["安装配置Warp", "学习Warp的AI功能", "完成一个端到端任务", "对比传统终端效率"]
+                title: "Agentic Development with Warp",
+                subtitle: "Warp终端AI开发",
+                topics: ["Warp Drive", "保存的Prompts和Rules", "多Agent工作流", "并发Agent"],
+                description: "使用week5/中的应用作为游乐场。本周与第4周类似，但强调Warp Agentic开发环境和多Agent工作流。",
+                partA: {
+                    title: "Warp Drive保存的Prompts、Rules、MCP服务器（至少一个）",
+                    examples: [
+                        "测试运行器：带覆盖率和flaky-test重跑",
+                        "文档同步：从/openapi.json生成/更新docs/API.md",
+                        "重构工具：重命名模块、更新导入、运行lint/tests",
+                        "集成Git MCP服务器让Warp自主与Git交互"
+                    ]
                 },
-                keyInsight: "终端不是'高级玩家的玩具'，而是AI开发工作流的关键组件。Claude Code本身就运行在终端中。",
+                partB: {
+                    title: "Warp中的多Agent工作流（至少一个）",
+                    desc: "在不同Warp标签页中运行多Agent会话，让独立Agent并发处理独立任务。挑战：你能同时运行多少Agent？",
+                    tip: "git worktree可能有助于防止Agent互相覆盖"
+                },
+                deliverables: [
+                    "2个以上Warp自动化（Warp Drive工作流/rules、辅助脚本）",
+                    "week5/writeup.md包含：每个自动化的设计、Before vs After、使用的自主级别、多Agent笔记、如何用自动化解决痛点"
+                ],
+                grading: "基于writeup.md和实现质量",
+                keyInsight: "终端是AI开发工作流的关键组件。Warp将命令行操作产品化，让终端也能享受AI增强。",
                 guest: "Zach Lloyd - Warp CEO"
             },
             {
                 week: 6,
-                title: "AI代码安全",
-                subtitle: "Secure Vibe Coding",
-                topics: ["Prompt Injection攻击", "Agent时代的新威胁", "OWASP Top 10 for AI", "安全编码实践"],
-                description: "这周讲Secure Vibe Coding，直接上硬核案例：Prompt Injection怎么导致远程代码执行？OWASP Top 10在Agent时代有哪些新威胁？",
-                readings: [
-                    { title: "OWASP Top 10 for LLM", desc: "大语言模型应用的十大安全风险", url: "https://owasp.org/..." },
-                    { title: "Prompt Injection 实战案例", desc: "真实的安全漏洞分析", url: "https://..." },
-                    { title: "AI Code Security Best Practices", desc: "安全编码最佳实践", url: "https://..." }
+                title: "Scan and Fix Vulnerabilities with Semgrep",
+                subtitle: "静态分析与安全漏洞修复",
+                topics: ["Semgrep静态分析", "SAST/Secrets/SCA", "漏洞分类", "修复策略"],
+                description: "使用Semgrep对week6/中的应用运行静态分析。分类发现的问题并修复至少3个安全问题。",
+                scanTargets: [
+                    "后端Python (FastAPI): week6/backend/",
+                    "前端JavaScript: week6/frontend/",
+                    "依赖项: week6/requirements.txt",
+                    "配置/环境变量: week6/内的文件"
                 ],
-                assignment: {
-                    title: "Writing Secure AI Code",
-                    desc: "审计一段AI生成的代码，找出安全漏洞。然后重写一个安全的版本，并说明你的防护措施。",
-                    steps: ["获取AI生成的代码", "进行安全审计", "识别潜在漏洞", "重写安全版本"]
-                },
-                keyInsight: "AI生成的代码有独特的'smell'——表面正确，但在边界情况、安全处理、性能优化上有系统性盲点。",
+                command: "semgrep ci --subdir week6",
+                tasks: [
+                    "选择Semgrep识别的任意3个问题，使用你选择的AI编码工具修复",
+                    "展示精确编辑并解释缓解措施（参数化SQL、更安全的API、更强的加密、清理的DOM写入、受限CORS、依赖升级）",
+                    "确保修复后应用仍能运行且测试通过"
+                ],
+                deliverables: [
+                    "简要发现概述：Semgrep报告的类别摘要、选择忽略的任何误报或嘈杂规则及原因",
+                    "三个修复（Before → After）：文件和行号、标记的规则/类别、风险描述、你的更改、为什么能缓解问题"
+                ],
+                tips: [
+                    "优先选择解决根本原因的最小、针对性更改",
+                    "每次修复后重新运行Semgrep确认问题已解决且未引入新问题",
+                    "对于依赖项，记录升级的版本并链接到advisories"
+                ],
+                grading: "基于writeup.md质量",
+                keyInsight: "AI生成的代码有独特的'smell'——表面正确，但在边界情况、安全处理上有系统性盲点。Semgrep帮你发现这些盲点。",
                 guest: "Isaac Evans - Semgrep CEO"
             },
             {
                 week: 7,
-                title: "代码审查与质量",
-                subtitle: "AI产出的代码能信任吗？",
-                topics: ["AI代码审查方法", "代码审查的独特气味", "质量把控机制", "建立信任与验证"],
-                description: "这周讲Code Review，核心问题是：AI产出的代码，我们能信任到什么程度？如何建立有效的审查机制？",
-                readings: [
-                    { title: "Code Reviews: Just Do It", desc: "代码审查经典文章", url: "https://..." },
-                    { title: "How to Review Code Effectively", desc: "GitHub工程师的审查指南", url: "https://..." },
-                    { title: "AI-Assisted Code Review", desc: "AI辅助代码审查的学术研究", url: "https://..." }
+                title: "Exploring AI Code Review Using Graphite",
+                subtitle: "AI辅助代码审查",
+                topics: ["Graphite代码审查", "AI生成审查评论", "人工vs AI审查对比", "信任与验证"],
+                description: "在更高级的代码库上练习Agent驱动开发和AI辅助代码审查。实现week7/docs/TASKS.md中的任务，用自己的审查笔记与AI生成的代码审查进行对比。",
+                steps: [
+                    "注册Graphite: app.graphite.dev/signup",
+                    "使用CS146S代码申请免费教育版",
+                    "使用AI编码工具（Cursor、Copilot、Claude等）实现TASKS.md中的任务",
+                    "为每个任务创建独立分支",
+                    "使用1-shot prompt实现",
+                    "人工逐行审查更改，修复注意到的问题",
+                    "为任务打开Pull Request",
+                    "使用Graphite Diamond生成AI辅助代码审查",
+                    "在writeup.md中记录结果"
                 ],
-                assignment: {
-                    title: "Code Review Reps",
-                    desc: "审查多份AI生成的代码，识别问题。训练你识别AI代码特有的'smell'——看起来对，但可能有隐藏问题。",
-                    steps: ["获取AI代码样本", "逐行审查", "标记问题和风险", "给出修改建议"]
-                },
-                keyInsight: "审查AI代码不能简单复制人工审查方法。AI代码审查需要新的思维模式，识别AI特有的系统性盲点。",
+                deliverables: [
+                    "四个PR，每个完成的任务一个，每个包含：清晰的PR描述、相关提交/问题的链接、Graphite Diamond AI审查评论",
+                    "简要反思：你通常在人工审查中做的评论类型、你的评论vs Graphite AI评论的对比、AI审查何时更好/更差、你对信任AI审查的舒适度及何时依赖它们的启发式"
+                ],
+                grading: "每个完成的任务20分（技术正确性、代码质量、人工审查笔记深度、Graphite审查）+ 反思20分 = 100分",
+                keyInsight: "审查AI代码不能简单复制人工审查方法。AI代码有系统性的'smell'，需要新的审查思维模式。",
                 guest: "Tomas Reimers - Graphite CPO"
             },
             {
                 week: 8,
-                title: "自动化应用构建",
-                subtitle: "从原型到生产",
-                topics: ["AI驱动的全栈开发", "多技术栈对比", "快速原型设计", "生产级标准"],
-                description: "用AI生成完整的端到端应用——从设计到前端到后端。这周展示如何快速生成完整Web应用，同时强调从原型到生产的鸿沟。",
-                readings: [
-                    { title: "Vercel v0 Guide", desc: "AI UI生成的强大工具", url: "https://v0.dev/..." },
-                    { title: "From Prototype to Production", desc: "跨越Demo和生产的鸿沟", url: "https://..." },
-                    { title: "Multi-stack Development", desc: "跨技术栈的AI辅助开发", url: "https://..." }
+                title: "Multi-Stack AI-Accelerated Web App Build",
+                subtitle: "多技术栈AI加速Web应用构建",
+                topics: ["bolt.new AI生成", "多技术栈对比", "MERN/MEVN/Django/Rails", "Demo Day准备"],
+                description: "用3种不同的技术栈构建相同的功能性Web应用。至少一个版本使用bolt.new，至少一个使用非JavaScript语言（如Django、Ruby on Rails）。",
+                minRequirements: [
+                    "用户可以创建、读取、更新、删除主要资源（笔记、任务、帖子）",
+                    "持久存储（数据库或基于文件）",
+                    "基本验证和错误处理",
+                    "简单但功能正常的UI",
+                    "清晰的在本地运行每个版本的说明"
                 ],
-                assignment: {
-                    title: "Multi-stack Web App Builds",
-                    desc: "使用AI工具生成同一个应用的不同技术栈版本（如React+Node、Vue+Django、Svelte+Go），对比各版本的优劣。",
-                    steps: ["选择应用功能", "用AI生成React版本", "用AI生成Vue版本", "对比分析和优化"]
-                },
+                stackExamples: [
+                    "MERN (MongoDB, Express, React, Node.js)",
+                    "MEVN (MongoDB, Express, Vue.js, Node.js)",
+                    "Django + React (或Vue)",
+                    "Flask + Vanilla JS",
+                    "Next.js + Node",
+                    "Ruby on Rails (全栈)"
+                ],
+                boltTips: [
+                    "从描述应用概念、实体、路由和UI流的干净prompt开始",
+                    "在prompt中清楚描述数据模型和关系",
+                    "迭代优化数据模型、CRUD端点、认证（如果使用）和前端组件的prompt",
+                    "保持每个版本隔离以避免依赖冲突",
+                    "导出或同步生成的代码并提交为独立项目文件夹"
+                ],
+                deliverables: [
+                    "week8/内的三个项目文件夹（每个版本一个），每个包含：源代码、README.md、关于偏差和已知问题的说明",
+                    "完成的writeup.md：应用概念、3个应用描述（每个版本一个）"
+                ],
+                grading: "最小功能范围10分 + 三种不同技术栈10分 + 使用Bolt 10分 + 使用非JS语言10分 + 三个版本各20分 = 100分",
                 keyInsight: "快速原型只是起点。真正重要的是将原型带入工程标准：测试、安全、代码审查。Demo和生产之间有鸿沟。",
                 guest: "Gaspar Garcia - Vercel AI 研究主管"
             }
         ];
-        
-        // 学习进度
+
         let progress = JSON.parse(localStorage.getItem('cs146s_full_progress')) || {
             completed: [],
             current: 1
         };
-        
-        // 初始化
+
         function init() {
             renderWeeks();
             updateProgress();
         }
-        
-        // 渲染周列表
+
         function renderWeeks() {
             const container = document.getElementById('weeks-container');
             container.innerHTML = courseData.map(week => {
                 const isCompleted = progress.completed.includes(week.week);
                 const isCurrent = progress.current === week.week;
                 
-                return `
+                let html = `
                     <div class="week-card ${isCompleted ? 'completed' : ''} ${isCurrent ? 'current' : ''}" id="week-${week.week}">
                         <div class="week-header" onclick="toggleWeek(${week.week})">
                             <div class="week-number">${week.week}</div>
@@ -684,151 +698,172 @@
                         </div>
                         
                         <div class="week-content ${isCurrent ? 'expanded' : ''}" id="content-${week.week}">
-                            <div class="week-details">
-                                <!-- 课程简介 -->
-                                <div class="section">
-                                    <div class="section-title">📖 课程简介</div>
-                                    <div class="section-content">
-                                        <p>${week.description}</p>
-                                    </div>
-                                    ${week.guest ? `<div class="guest-badge">🎤 特邀嘉宾: ${week.guest}</div>` : ''}
-                                </div>
-                                
-                                <!-- 核心主题 -->
-                                <div class="section">
-                                    <div class="section-title">🎯 核心主题</div>
-                                    <ul class="content-list">
-                                        ${week.topics.map(t => `<li><div class="item-title">${t}</div></li>`).join('')}
-                                    </ul>
-                                </div>
-                                
-                                <!-- 阅读材料 -->
-                                <div class="section">
-                                    <div class="section-title">📚 推荐阅读</div>
-                                    <div class="content-list">
-                                        ${week.readings.map(r => `
-                                            <a href="${r.url}" class="link-item" target="_blank">
-                                                <div class="link-icon">📄</div>
-                                                <div class="link-content">
-                                                    <div class="link-title">${r.title}</div>
-                                                    <div class="link-url">${r.desc}</div>
-                                                </div>
-                                                <span class="link-arrow">›</span>
-                                            </a>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                                
-                                <!-- 实践作业 -->
-                                <div class="section">
-                                    <div class="section-title">💻 实践作业</div>
-                                    <div class="section-content">
-                                        <p><strong>${week.assignment.title}</strong></p>
-                                        <p>${week.assignment.desc}</p>
-                                    </div>
-                                    <ul class="content-list">
-                                        ${week.assignment.steps.map(s => `<li><div class="item-desc">${s}</div></li>`).join('')}
-                                    </ul>
-                                </div>
-                                
-                                <!-- 核心洞察 -->
-                                <div class="section">
-                                    <div class="tips-box">
-                                        <div class="tips-title">💡 核心洞察</div>
-                                        <div class="tips-content">${week.keyInsight}</div>
-                                    </div>
-                                </div>
-                                
-                                <!-- 操作按钮 -->
-                                <div class="action-bar">
-                                    <button class="btn btn-primary" onclick="markComplete(${week.week}); event.stopPropagation();">
-                                        ${isCompleted ? '标记未完成' : '✓ 标记完成'}
-                                    </button>
-                                    <button class="btn btn-secondary" onclick="setCurrent(${week.week}); event.stopPropagation();">
-                                        设为当前
-                                    </button>
-                                </div>
+                            <div class="week-details">`;
+
+                // 课程描述
+                html += `
+                    <div class="section">
+                        <div class="section-title">📖 课程描述</div>
+                        <div class="section-content"><p>${week.description}</p></div>
+                        ${week.guest ? `<div class="guest-badge">🎤 特邀嘉宾: ${week.guest}</div>` : ''}
+                    </div>`;
+
+                // 核心主题
+                if (week.topics) {
+                    html += `
+                        <div class="section">
+                            <div class="section-title">🎯 核心主题</div>
+                            <ul class="content-list">
+                                ${week.topics.map(t => `<li><div class="item-title">${t}</div></li>`).join('')}
+                            </ul>
+                        </div>`;
+                }
+
+                // 安装/设置（特定周）
+                if (week.installation) {
+                    html += `
+                        <div class="section">
+                            <div class="section-title">⚙️ 安装设置</div>
+                            <ul class="content-list">
+                                ${week.installation.map(i => `<li><div class="item-desc">${i}</div></li>`).join('')}
+                            </ul>
+                        </div>`;
+                }
+
+                // 技术/练习详情
+                if (week.techniques) {
+                    html += `
+                        <div class="section">
+                            <div class="section-title">💻 技术实践</div>
+                            <ul class="content-list">
+                                ${week.techniques.map(t => `
+                                    <li>
+                                        <div class="item-title">${t.name}</div>
+                                        <div class="item-desc">${t.desc}</div>
+                                        <div class="code-block">${t.file}</div>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>`;
+                }
+
+                if (week.exercises) {
+                    html += `
+                        <div class="section">
+                            <div class="section-title">📝 练习题</div>
+                            <ul class="content-list">
+                                ${week.exercises.map(e => `
+                                    <li>
+                                        <div class="item-title">${e.title}</div>
+                                        <div class="item-desc">${e.desc}</div>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>`;
+                }
+
+                // 提交物
+                if (week.deliverables) {
+                    html += `
+                        <div class="section">
+                            <div class="section-title">📤 提交物</div>
+                            <ul class="content-list">
+                                ${week.deliverables.map(d => `<li><div class="item-desc">${d}</div></li>
+                                `).join('')}
+                            </ul>
+                        </div>`;
+                }
+
+                // 评分标准
+                if (week.grading) {
+                    html += `
+                        <div class="section">
+                            <div class="grading-box">
+                                <div class="grading-title">📊 评分标准</div>
+                                <div class="item-desc">${week.grading}</div>
                             </div>
+                        </div>`;
+                }
+
+                // 核心洞察
+                html += `
+                    <div class="section">
+                        <div class="tip-box">
+                            <div class="tip-title">💡 核心洞察</div>
+                            <div class="section-content">${week.keyInsight}</div>
                         </div>
-                    </div>
-                `;
+                    </div>`;
+
+                // 操作按钮
+                html += `
+                    <div class="action-bar">
+                        <button class="btn btn-primary" onclick="markComplete(${week.week}); event.stopPropagation();">
+                            ${isCompleted ? '标记未完成' : '✓ 标记完成'}
+                        </button>
+                        <button class="btn btn-secondary" onclick="setCurrent(${week.week}); event.stopPropagation();">
+                            设为当前
+                        </button>
+                    </div>`;
+
+                html += `</div></div></div>`;
+                return html;
             }).join('');
         }
-        
-        // 展开/收起
+
         function toggleWeek(weekNum) {
             const content = document.getElementById(`content-${weekNum}`);
             const isExpanded = content.classList.contains('expanded');
-            
-            // 关闭所有
             document.querySelectorAll('.week-content').forEach(c => c.classList.remove('expanded'));
-            
-            // 如果当前没展开，就展开
-            if (!isExpanded) {
-                content.classList.add('expanded');
-            }
+            if (!isExpanded) content.classList.add('expanded');
         }
-        
-        // 标记完成
+
         function markComplete(weekNum) {
             if (progress.completed.includes(weekNum)) {
                 progress.completed = progress.completed.filter(w => w !== weekNum);
                 showToast(`第 ${weekNum} 周已标记为未完成`);
             } else {
                 progress.completed.push(weekNum);
-                if (weekNum < 8) {
-                    progress.current = weekNum + 1;
-                }
+                if (weekNum < 8) progress.current = weekNum + 1;
                 showToast(`✓ 第 ${weekNum} 周已完成！`);
             }
             saveProgress();
             renderWeeks();
             updateProgress();
         }
-        
-        // 设为当前
+
         function setCurrent(weekNum) {
             progress.current = weekNum;
             saveProgress();
             renderWeeks();
             showToast(`已切换到第 ${weekNum} 周`);
-            
             document.getElementById(`week-${weekNum}`).scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
+                behavior: 'smooth', block: 'center'
             });
         }
-        
-        // 更新进度
+
         function updateProgress() {
             const completed = progress.completed.length;
             const percent = (completed / 8) * 100;
-            
             document.getElementById('progress-fill').style.width = `${percent}%`;
             document.getElementById('progress-text').textContent = `${completed}/8 周完成`;
         }
-        
-        // 保存进度
+
         function saveProgress() {
             localStorage.setItem('cs146s_full_progress', JSON.stringify(progress));
         }
-        
-        // 滚动到当前
+
         function scrollToCurrent() {
             const element = document.getElementById(`week-${progress.current}`);
             if (element) {
                 element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                // 自动展开
                 document.getElementById(`content-${progress.current}`).classList.add('expanded');
             }
         }
-        
-        // 滚动到顶部
+
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        
-        // 重置
+
         function resetAll() {
             if (confirm('确定要重置所有学习进度吗？')) {
                 progress = { completed: [], current: 1 };
@@ -838,16 +873,14 @@
                 showToast('进度已重置');
             }
         }
-        
-        // 显示提示
+
         function showToast(message) {
             const toast = document.getElementById('toast');
             toast.textContent = message;
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 2000);
         }
-        
-        // 启动
+
         init();
     </script>
 </body>
